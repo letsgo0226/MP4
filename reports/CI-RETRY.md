@@ -1,0 +1,3 @@
+# CI revision
+Initial run 51680023377: immutable core and SHA-256 for committed MP4/metadata passed; ffprobe was absent on the hosted runner, so independent playback/decode and re-render did not run there. Local full-decode and SHA-256 were already verified.
+Correction: conditional installation of the free Ubuntu ffmpeg and DejaVu font packages in the ephemeral standard runner, with bounded timeouts. No account permissions or secrets changed. Retry remains branch-only and read-only. Exact FFmpeg package version is recorded in the job log; different runner versions can produce different but format-valid output.
