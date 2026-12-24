@@ -1,0 +1,30 @@
+{
+  "request_id": "1b7353bc5d7a813ff3671a450635108c588e1c714c1fc791a24d52cb6ffb3e30",
+  "path": "zpmg-smoke/zero-prompt.mp4",
+  "canonical_sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+  "original_sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+  "seed": 8255677644393655728,
+  "plan": {
+    "kind": "mp4",
+    "variant": 2,
+    "theme": "Aurora Passage",
+    "duration_seconds": 8,
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "audio": "none",
+    "scope": "silent visual test only"
+  },
+  "status": "VERIFIED_SILENT_TEST",
+  "test_only": true,
+  "automatic_remote_write": false,
+  "retry_limit": 0,
+  "validation": {
+    "sha256": "d79c2198ed5e82928df50eec5e87993437dece84e18b13235798b74e0835cd9c",
+    "bytes": 2439348,
+    "frames": 240,
+    "duration_seconds": 8,
+    "audio_streams": 0,
+    "full_decode": true
+  }
+}
