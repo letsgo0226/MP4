@@ -1,0 +1,35 @@
+{
+  "title": "Cosmic Love · A Journey Through the Universe",
+  "opus": "001",
+  "variant": "ST01 silent visual study",
+  "status": "SILENT_TEST_ONLY",
+  "target_full_duration_seconds": 900,
+  "soundtrack_status": "M–Ω Canon Ω ungenerated",
+  "validation": {
+    "file": "cosmic-journey-silent.mp4",
+    "bytes": 3016528,
+    "sha256": "9fd78467a6767589577c0c7d42238822a2610e8bc74f9af5c3ed2ee1a59b2a7e",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "frames": 360,
+    "duration_seconds": 12,
+    "video_codec": "h264",
+    "audio_streams": 0,
+    "full_decode": true,
+    "scope": "silent prototype, not final 15-minute film"
+  },
+  "render": {
+    "seed": 1317,
+    "duration_seconds": 12,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "renderer": "Python/Pillow/NumPy + FFmpeg libx264",
+    "quality": "CRF20",
+    "audio": "none"
+  },
+  "artistic_review": "Human review pending. Original procedural planet, nebula, ocean, dolphin silhouette; not a complete film."
+}
