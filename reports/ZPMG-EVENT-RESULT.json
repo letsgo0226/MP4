@@ -1,0 +1,32 @@
+{
+  "request_id": "f24eb9ac8b54f9091efc578a6bb44691a95110cef60edd6e908bbf81ab106aca",
+  "path": "zpmg-smoke/event-created.mp4",
+  "canonical_sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+  "original_sha256": "94163fabec72c246048dac1c330f6d8d2e95c929c4c7ed34d8875eacfc20166a",
+  "seed": 12365808814994114475,
+  "plan": {
+    "kind": "mp4",
+    "variant": 0,
+    "theme": "Blue Tide",
+    "duration_seconds": 10,
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "audio": "none",
+    "scope": "silent visual test only"
+  },
+  "status": "VERIFIED_SILENT_TEST",
+  "test_only": true,
+  "automatic_remote_write": false,
+  "retry_limit": 0,
+  "validation": {
+    "sha256": "99b25f103db89ccfc660f14038e288381162ca9abc83c13839090f3ea5854f1d",
+    "bytes": 2673798,
+    "frames": 300,
+    "duration_seconds": 10,
+    "audio_streams": 0,
+    "full_decode": true
+  },
+  "event_head": "bb36e6534adbd2325a3bd69f99c8d9ac3c94703b",
+  "remote_write_performed": false
+}
