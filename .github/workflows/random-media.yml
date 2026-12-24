@@ -2,7 +2,7 @@ name: UM-Omega ZPMG ST01 bounded silent test (no remote write)
 on:
   push:
     branches: [um-omega-st01]
-    paths: ['engine/zpmg.py', 'engine/zpmg_visual.py', 'engine/requirements.txt', 'tests/test_zpmg.py', '.github/workflows/random-media.yml']
+    paths: ['**/*.mp4', '*.mp4', 'engine/zpmg_event.py', 'tests/test_event.py', 'engine/zpmg.py', 'engine/zpmg_visual.py', 'engine/requirements.txt', 'tests/test_zpmg.py', '.github/workflows/random-media.yml']
 permissions:
   contents: read
 concurrency:
@@ -16,6 +16,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          fetch-depth: 2
       - name: Unit tests and prepare free media dependencies
         shell: bash
         run: |
@@ -27,14 +28,8 @@ jobs:
           fi
           python3 -m venv "$RUNNER_TEMP/zpmg-env"
           "$RUNNER_TEMP/zpmg-env/bin/python" -m pip install --no-input --disable-pip-version-check -r engine/requirements.txt
-      - name: One bounded zero-prompt test in disposable checkout copy
+      - name: Read-only detection of one newly created exact G marker
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/zpmg/core" "$RUNNER_TEMP/zpmg/zpmg-smoke"
-          cp core/G-Omega.sh "$RUNNER_TEMP/zpmg/core/"
-          cp core/G-Omega.sh "$RUNNER_TEMP/zpmg/zpmg-smoke/zero-prompt.mp4"
-          "$RUNNER_TEMP/zpmg-env/bin/python" engine/zpmg.py mp4 zpmg-smoke/zero-prompt.mp4 --root "$RUNNER_TEMP/zpmg" --test-write > "$RUNNER_TEMP/record.json"
-          cat "$RUNNER_TEMP/record.json"
-          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["status"]=="VERIFIED_SILENT_TEST" and d["validation"]["full_decode"] and d["validation"]["audio_streams"]==0' "$RUNNER_TEMP/record.json"
-          if "$RUNNER_TEMP/zpmg-env/bin/python" engine/zpmg.py mp4 zpmg-smoke/zero-prompt.mp4 --root "$RUNNER_TEMP/zpmg" --test-write; then exit 1; fi
+          "$RUNNER_TEMP/zpmg-env/bin/python" engine/zpmg_event.py mp4 . "$GITHUB_EVENT_PATH"
